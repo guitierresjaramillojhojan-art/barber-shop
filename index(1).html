@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberShop - Reserva tu Turno</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    
+    <div class="container">
+        <header>
+            <h1>💈 BARBER SHOP 💈</h1>
+            <div class="flag-colors">
+                <div class="yellow"></div>
+                <div class="blue"></div>
+                <div class="red"></div>
+            </div>
+            <p>¡EL MEJOR CORTE, EL MEJOR ESTILO!</p>
+        </header>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600" alt="Corte moderno">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Cortes Modernos</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600" alt="Arreglo de barba">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Barba Profesional</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600" alt="Estilo clásico">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Estilo Clásico</div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600" alt="Fade">
+                <div class="gallery-overlay">
+                    <div class="gallery-title">Fade & Diseños</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>🎯 NUESTROS SERVICIOS</h2>
+                <div class="services">
+                    <div class="service-item" data-service="corte" data-price="25000">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=200&h=200&fit=crop" alt="Corte" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Corte de Cabello</div>
+                            <div class="service-desc">Corte personalizado con estilo</div>
+                        </div>
+                        <div class="service-price">$25.000</div>
+                    </div>
+
+                    <div class="service-item" data-service="barba" data-price="18000">
+                        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=200&h=200&fit=crop" alt="Barba" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Arreglo de Barba</div>
+                            <div class="service-desc">Perfilado y diseño profesional</div>
+                        </div>
+                        <div class="service-price">$18.000</div>
+                    </div>
+
+                    <div class="service-item" data-service="combo" data-price="38000">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=200&h=200&fit=crop" alt="Combo" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Combo Completo</div>
+                            <div class="service-desc">Corte + Barba + Cejas</div>
+                        </div>
+                        <div class="service-price">$38.000</div>
+                    </div>
+
+                    <div class="service-item" data-service="cejas" data-price="8000">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=200&h=200&fit=crop" alt="Cejas" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Cejas</div>
+                            <div class="service-desc">Perfilado de cejas</div>
+                        </div>
+                        <div class="service-price">$8.000</div>
+                    </div>
+
+                    <div class="service-item" data-service="tintura" data-price="35000">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=200&h=200&fit=crop" alt="Tintura" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Tintura/Color</div>
+                            <div class="service-desc">Aplicación de color profesional</div>
+                        </div>
+                        <div class="service-price">$35.000</div>
+                    </div>
+
+                    <div class="service-item" data-service="kids" data-price="20000">
+                        <img src="https://images.unsplash.com/photo-1581349485608-9469926a8e5e?w=200&h=200&fit=crop" alt="Niños" class="service-img">
+                        <div class="service-info">
+                            <div class="service-name">Corte Infantil</div>
+                            <div class="service-desc">Especial para niños</div>
+                        </div>
+                        <div class="service-price">$20.000</div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h3>RESUMEN</h3>
+                    <div id="selectedServices">
+                        <p style="color: #999;">No has seleccionado servicios</p>
+                    </div>
+                    <div class="summary-item">
+                        <span>TOTAL:</span>
+                        <span id="totalPrice">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📅 RESERVA TU TURNO</h2>
+                <form id="reservaForm">
+                    <div class="form-group">
+                        <label for="nombre">👤 Nombre Completo *</label>
+                        <input type="text" id="nombre" required placeholder="Juan Pérez">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">📱 Teléfono *</label>
+                        <input type="tel" id="telefono" required placeholder="300 123 4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">📧 Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="ejemplo@correo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha">📅 Fecha *</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>⏰ Hora Disponible *</label>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot" data-time="09:00 AM">09:00 AM</div>
+                            <div class="time-slot" data-time="09:30 AM">09:30 AM</div>
+                            <div class="time-slot" data-time="10:00 AM">10:00 AM</div>
+                            <div class="time-slot" data-time="10:30 AM">10:30 AM</div>
+                            <div class="time-slot" data-time="11:00 AM">11:00 AM</div>
+                            <div class="time-slot" data-time="11:30 AM">11:30 AM</div>
+                            <div class="time-slot" data-time="12:00 AM">12:00 PM</div>
+                            <div class="time-slot" data-time="12:30 AM">12:30 PM</div>
+                            <div class="time-slot" data-time="1:00 AM">1:00 AM</div>
+                            <div class="time-slot" data-time="1:30 AM">1:30 AM</div>
+                            <div class="time-slot" data-time="2:00 AM">2:00 AM</div>
+                            <div class="time-slot" data-time="2:30 AM">2:30 PM</div>
+                            <div class="time-slot" data-time="3:00 AM">3:00 PM</div>
+                            <div class="time-slot" data-time="3:30 AM">3:30 PM</div>
+                            <div class="time-slot" data-time="4:00 AM">4:00 PM</div>
+                            <div class="time-slot" data-time="4:30 AM">4:30 PM</div>
+                            <div class="time-slot" data-time="5:00 AM">5:00 AM</div>
+                            <div class="time-slot" data-time="5:30 AM">5:30 PM</div>
+                            <div class="time-slot" data-time="6:00 AM">6:00 PM</div>
+                            <div class="time-slot" data-time="6:30 AM">6:30 PM</div>
+                            <div class="time-slot" data-time="7:00 AM">7:00 PM</div>
+                            <div class="time-slot" data-time="7:30 AM">7:30 PM</div>
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ciudad">🏙️ Ciudad *</label>
+                        <select id="ciudad" required>
+                            <option value="">Selecciona tu ciudad</option>
+                            <option value="Bogotá">Bogotá</option>
+                            <option value="Medellín">Medellín</option>
+                           
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comentarios">💬 Comentarios Adicionales</label>
+                        <textarea id="comentarios" rows="3" placeholder="¿Algún estilo específico que desees?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">CONFIRMAR RESERVA 🚀</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="reservations-section">
+            <h2>📋 RESERVAS REGISTRADAS</h2>
+            <div id="reservationsList">
+                <p style="text-align: center; color: rgba(255, 255, 255, 0.5); padding: 40px;">
+                    No hay reservas registradas aún. ¡Sé el primero en reservar!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h2>¡RESERVA CONFIRMADA!</h2>
+            <p>Tu turno ha sido agendado exitosamente.</p>
+            <p>Recibirás un mensaje de confirmación pronto.</p>
+            <button class="btn-close" onclick="closeModal()">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<script>
+const supabaseClient = supabase.createClient(
+    "https://ahkdhxxjojmrejngcdrz.supabase.co",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFoa2RoeHhqb2ptcmVqbmdjZHJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM0OTM2MDksImV4cCI6MjA3OTA2OTYwOX0.ZgJ5UI0q_TQAts4J4WeINEKDoLxHEJhUQ3oiENEVxl0"
+);
+
+
+let selectedServices = [];
+let totalPrice = 0;
+let horaSeleccionada = null;
+
+
+document.querySelectorAll(".service-item").forEach(item => {
+    item.addEventListener("click", () => {
+        const service = item.getAttribute("data-service");
+        const price = parseInt(item.getAttribute("data-price"));
+
+        
+        if (selectedServices.some(s => s.service === service)) {
+            selectedServices = selectedServices.filter(s => s.service !== service);
+            item.classList.remove("active");
+        } else {
+            selectedServices.push({ service, price });
+            item.classList.add("active");
+        }
+
+        updateSummary();
+    });
+});
+
+function updateSummary() {
+    const list = document.getElementById("selectedServices");
+    list.innerHTML = "";
+
+    if (selectedServices.length === 0) {
+        list.innerHTML = `<p style="color:#999;">No has seleccionado servicios</p>`;
+    } else {
+        selectedServices.forEach(s => {
+            const div = document.createElement("div");
+            div.classList.add("summary-item");
+            div.innerHTML = `<span>${s.service}</span><span>$${s.price.toLocaleString()}</span>`;
+            list.appendChild(div);
+        });
+    }
+
+    totalPrice = selectedServices.reduce((a, b) => a + b.price, 0);
+    document.getElementById("totalPrice").textContent = "$" + totalPrice.toLocaleString();
+}
+
+
+
+document.querySelectorAll(".time-slot").forEach(slot => {
+    slot.addEventListener("click", () => {
+        document.querySelectorAll(".time-slot").forEach(s => s.classList.remove("active"));
+
+        slot.classList.add("active");
+        horaSeleccionada = slot.getAttribute("data-time");
+    });
+});
+
+
+
+document.getElementById("reservaForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+   
+    if (selectedServices.length === 0) {
+        alert("Debes seleccionar al menos un servicio.");
+        return;
+    }
+
+    if (!horaSeleccionada) {
+        alert("Por favor selecciona una hora disponible.");
+        return;
+    }
+
+   
+    const nombre = document.getElementById("nombre").value;
+    const telefono = document.getElementById("telefono").value;
+    const email = document.getElementById("email").value || null;
+    const fecha = document.getElementById("fecha").value;
+    const ciudad = document.getElementById("ciudad").value;
+    const comentarios = document.getElementById("comentarios").value || null;
+
+    
+    const { data, error } = await supabaseClient
+        .from("reservations")
+        .insert([
+            {
+                user_id: userId, 
+                nombre,
+                telefono,
+                email,
+                fecha,
+                hora: horaSeleccionada,
+                ciudad,
+                comentarios,
+                servicios: selectedServices,
+                total: totalPrice,
+                status: "pending"
+            }
+        ]);
+
+    if (error) {
+        console.error(error);
+        alert("Error al guardar la reserva: " + error.message);
+        return;
+    }
+
+    
+    document.getElementById("successModal").style.display = "flex";
+
+    document.getElementById("reservaForm").reset();
+    document.querySelectorAll(".service-item").forEach(i => i.classList.remove("active"));
+    document.querySelectorAll(".time-slot").forEach(t => t.classList.remove("active"));
+    horaSeleccionada = null;
+    selectedServices = [];
+    updateSummary();
+});
+
+
+
+function closeModal() {
+    document.getElementById("successModal").style.display = "none";
+}
+
+window.closeModal = closeModal;
+
+</script>
+
+
+
+</body>
+</html>
